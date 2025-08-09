@@ -4,14 +4,15 @@
             {{ __('Dashboard') }}
         </h2>
     </x-slot>
-
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
+                    {{ __("Welcome to DocuReq!") }}
                     <br>
-                    <a href="{{route('create.index')}}" class="text-blue-500 hover:text-blue-950">Request Now!</a>
+                    <a href="/create" class="btn btn-primary">Request Now</a>
+                    <a href="/admin" class="btn btn-secondary">View All Requests</a>
                 </div>
             </div>
         </div>

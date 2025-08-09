@@ -2,40 +2,57 @@
 <html>
 <head>
     <title>Document Request</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <h1>Request a Document</h1>
+<body class="bg-light">
 
-    @if(session('success'))
-        <p style="color:green">{{ session('success') }}</p>
-    @endif
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h4>Request a Document</h4>
+        </div>
+        <div class="card-body">
+            @if(session('success'))
+                <div class="alert alert-success">{{ session('success') }}</div>
+            @endif
 
-    <form action="{{ route('request.store') }}" method="POST">
-        @csrf
-        <label>Name:</label>
-        <input type="text" name="name" value="{{ old('name') }}">
-        @error('name') <p style="color:red">{{ $message }}</p> @enderror
-        <br><br>
+            <form action="{{ route('request.store') }}" method="POST">
+                @csrf
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="name" class="form-control" value="{{ old('name') }}">
+                    @error('name') <div class="text-danger small">{{ $message }}</div> @enderror
+                </div>
 
-        <label>Email:</label>
-        <input type="email" name="email" value="{{ old('email') }}">
-        @error('email') <p style="color:red">{{ $message }}</p> @enderror
-        <br><br>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" value="{{ old('email') }}">
+                    @error('email') <div class="text-danger small">{{ $message }}</div> @enderror
+                </div>
 
-        <label>Document Type:</label>
-        <input type="text" name="document_type" value="{{ old('document_type') }}">
-        @error('document_type') <p style="color:red">{{ $message }}</p> @enderror
-        <br><br>
+                <div class="mb-3">
+                    <label class="form-label">Document</label>
+                    <select name="document_id" class="form-select">
+                        <option value="">-- Select Document --</option>
+                        @foreach($documents as $doc)
+                            <option value="{{ $doc->id }}">{{ $doc->title }}</option>
+                        @endforeach
+                    </select>
+                    @error('document_id') <div class="text-danger small">{{ $message }}</div> @enderror
+                </div>
 
-        <label>Remarks:</label>
-        <textarea name="remarks">{{ old('remarks') }}</textarea>
-        <br><br>
+                <div class="mb-3">
+                    <label class="form-label">Remarks</label>
+                    <textarea name="remarks" class="form-control">{{ old('remarks') }}</textarea>
+                </div>
 
-        <button type="submit">Submit Request</button>
-    </form>
+                <button type="submit" class="btn btn-success">Submit Request</button>
+                <a href="/admin" class="btn btn-secondary">View All Requests</a>
+                <a href="{{ route('dashboard') }}" class="btn btn-secondary">Go to Dashboard</a>
+            </form>
+        </div>
+    </div>
+</div>
 
-    <br>
-    <a href="/admin">Go to Admin Page</a>
-    <a href="/dashboard">Go to Dashboard</a>
 </body>
 </html>

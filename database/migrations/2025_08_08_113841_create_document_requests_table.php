@@ -11,11 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('document_requests', function (Blueprint $table) {
+            Schema::create('document_requests', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->string('email');
-            $table->string('document_type');
+            $table->foreignId('document_id')->constrained()->onDelete('cascade');
             $table->text('remarks')->nullable();
             $table->timestamps();
         });

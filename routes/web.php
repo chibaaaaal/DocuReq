@@ -14,6 +14,9 @@ Route::get('/dashboard', function () {
 
 Route::middleware('auth')->group(function () {
 
+    Route::get('/dashboard', function () {
+    return view('dashboard');
+})->name('dashboard');
     Route::get('/create', [DocumentRequestController::class, 'create'])->name('create.index');
     Route::post('/submit', [DocumentRequestController::class, 'store'])->name('request.store');
     Route::get('/admin', [DocumentRequestController::class, 'admin']);

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Document;
 use App\Models\DocumentRequest;
 use Illuminate\Http\Request;
 
@@ -9,7 +10,8 @@ class DocumentRequestController extends Controller
 {
     public function create()
     {
-        return view('request-form');
+        $documents = Document::all();
+        return view('request-form', compact('documents'));
     }
 
     public function store(Request $request)
@@ -20,7 +22,12 @@ class DocumentRequestController extends Controller
             'document_type' => 'required',
         ]);
 
-        DocumentRequest::create($request->all());
+        DocumentRequest::create([
+            'name'        => $request->name,
+            'email'       => $request->email,
+            'document_id' => $request->document_id,
+            'remarks'     => $request->remarks
+        ]);
 
         return redirect()->back()->with('success', 'Request submitted successfully!');
     }
